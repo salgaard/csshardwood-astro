@@ -5,11 +5,6 @@ on:
     branches: [master]
   workflow_dispatch:
 
-# Required for GitHub OIDC -> AWS (no long-lived keys).
-permissions:
-  id-token: write
-  contents: read
-
 concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: true
@@ -28,28 +23,30 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-      # --- AWS auth ---------------------------------------------------------
-      # Recommended: OIDC. Create an IAM role trusting this repo and put its ARN
-      # in the repo variable AWS_ROLE_ARN. (Alternatively switch to access keys:
-      # set aws-access-key-id / aws-secret-access-key from secrets instead.)
+      # --- AWS auth (long-lived access keys) --------------------------------
+      # Set these as GitHub repo *secrets*:
+      #   AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY
+      # And these as GitHub repo *variables*:
+      #   AWS_REGION, CLOUDFRONT_DISTRIBUTION_ID
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ vars.AWS_REGION }}
 
       # --- Upload -----------------------------------------------------------
-      # Long-cache the immutable hashed assets, no-cache the HTML so updates
-      # show up immediately behind CloudFront.
+      # Long-cache the immutable hashed assets, no-cache the HTML/XML/TXT so
+      # content updates show up immediately behind CloudFront.
       - name: Sync assets (long cache)
         run: |
-          aws s3 sync dist/ "s3://${{ vars.S3_BUCKET }}" \
+          aws s3 sync dist/ "s3://csshardwood-static-app" \
             --delete \
             --cache-control "public,max-age=31536000,immutable" \
             --exclude "*.html" --exclude "*.xml" --exclude "*.txt"
 
       - name: Sync HTML/XML/TXT (no cache)
         run: |
-          aws s3 sync dist/ "s3://${{ vars.S3_BUCKET }}" \
+          aws s3 sync dist/ "s3://csshardwood-static-app" \
             --delete \
             --cache-control "public,max-age=0,must-revalidate" \
             --exclude "*" --include "*.html" --include "*.xml" --include "*.txt"
