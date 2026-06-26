@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "shots": "node scripts/screenshot.mjs",
+    "logo": "node scripts/logo-export.mjs",
     "astro": "astro"
   },
   "dependencies": {
