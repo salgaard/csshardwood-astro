@@ -44,8 +44,7 @@ The copy must read like **Peter** wrote it — not an agency or an AI. He runs a
   "skræddersyet", "i en verden hvor…"), no hollow superlatives, no pressuring CTAs.
 
 ## Routes (Danish slugs)
-`/` · `/om` · `/produkt/[slug]` · `/politik/persondata` ·
-`/politik/handelsbetingelser`
+`/` · `/om` · `/produkt/[slug]` · `/politik/persondata`
 
 ## Reference
 The old Blazor source (content, data, image paths) lives in the sibling folder

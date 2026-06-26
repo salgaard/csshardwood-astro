@@ -58,7 +58,7 @@ src/
     index.astro             ← home (/)
     om.astro                ← about (/om)
     produkt/[slug].astro    ← generates one page per product file
-    politik/*.astro         ← persondata, handelsbetingelser
+    politik/*.astro         ← persondata
   components/               ← Header, Footer, Logo, Seo, ProductGrid, etc.
   layouts/Layout.astro      ← shared <head> (SEO, fonts), header + footer wrapper
   styles/global.css         ← Tailwind import + design tokens (colours, fonts)
