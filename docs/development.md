@@ -90,17 +90,13 @@ Deployment is automatic via **GitHub Actions** (`.github/workflows/deploy.yml`):
 You can also trigger it manually from the GitHub **Actions** tab ("Run workflow").
 
 ### One-time GitHub setup
-In the GitHub repo: **Settings → Secrets and variables → Actions**.
+In the GitHub repo: **Settings → Secrets and variables → Actions → Secrets tab**. All four
+are stored as **repository secrets**:
 
-**Secrets** (encrypted):
 | Name | Value |
 |---|---|
 | `AWS_ACCESS_KEY_ID` | from the IAM user (see §5.1) |
 | `AWS_SECRET_ACCESS_KEY` | from the IAM user (see §5.1) |
-
-**Variables** (plain):
-| Name | Value |
-|---|---|
 | `AWS_REGION` | the bucket's region, e.g. `eu-north-1` (find it in the S3 console) |
 | `CLOUDFRONT_DISTRIBUTION_ID` | the distribution ID for csshardwood.dk (CloudFront console, e.g. `E1ABCD2EFGHIJ`) |
 
