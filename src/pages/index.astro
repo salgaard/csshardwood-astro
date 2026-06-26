@@ -1,17 +1,59 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import SkillGrid from '../components/SkillGrid.astro';
+import ContactSection from '../components/ContactSection.astro';
 
+const title = 'Hårdttræ til møbelindustrien | Css Hardwood';
+const description =
+  'Css Hardwood er underleverandør af hårdttræ til den danske møbelindustri. Jeg leverer eg, bøg, ask, sipo mahogni, emner, planker, blokvarer, svejfede emner og færdige komponenter — direkte til din produktion.';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title={title} description={description}>
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:px-6 md:py-24">
+      <div>
+        <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-forest-600">
+          Underleverandør af hårdttræ
+        </p>
+        <h1 class="text-4xl font-semibold leading-[1.05] md:text-5xl lg:text-6xl">
+          Hårdttræ til den danske møbelindustri
+        </h1>
+        <p class="mt-6 max-w-xl text-lg text-muted">
+          Jeg arbejder uden lager og leverer hårdttræ direkte til kunden — det holder
+          omkostningerne nede og priserne konkurrencedygtige. Træet kommer hovedsageligt fra
+          Østeuropa (Slovakiet, Polen, Slovenien, Kroatien, Bosnien, Serbien) samt Italien og
+          Tyskland, leveret direkte fra savværk til din møbelproduktion.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href="#produkter"
+            class="rounded-full bg-forest-600 px-6 py-3 text-sm font-semibold text-white hover:bg-forest-700"
+            >Se produkter</a
+          >
+          <a
+            href="/#kontakt"
+            class="rounded-full border border-wood-300 px-6 py-3 text-sm font-semibold text-wood-900 hover:bg-wood-50"
+            >Kontakt mig</a
+          >
+        </div>
+      </div>
+      <div class="relative">
+        <img
+          src="https://static.csshardwood.dk/Træ/Egeemner/IMG_2392.jpg"
+          alt="Emner i europæisk eg klar til møbelproduktion - CSS Hardwood"
+          width="800"
+          height="600"
+          fetchpriority="high"
+          class="aspect-[4/3] w-full rounded-3xl border border-wood-100 object-cover shadow-lg shadow-wood-900/10"
+        />
+      </div>
+    </div>
+  </section>
+
+  <div id="produkter"></div>
+  <ProductGrid />
+  <SkillGrid />
+  <ContactSection />
+</Layout>

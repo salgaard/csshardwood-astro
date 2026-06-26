@@ -1,0 +1,18 @@
+---
+// Wordmark logo. Rendered as live text (not an image) so it stays razor-sharp at any
+// size, is real text for SEO/accessibility, and uses the brand serif (Fraunces).
+interface Props {
+  class?: string;
+  size?: 'sm' | 'md' | 'lg';
+}
+const { class: className = '', size = 'md' } = Astro.props;
+const sizes: Record<string, string> = {
+  sm: 'text-lg',
+  md: 'text-xl md:text-2xl',
+  lg: 'text-3xl md:text-4xl',
+};
+---
+
+<span class={`font-serif font-semibold tracking-tight leading-none ${sizes[size]} ${className}`}>
+  <span class="text-forest-600">Css</span><span class="text-wood-900"> Hardwood</span>
+</span>

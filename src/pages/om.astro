@@ -1,0 +1,68 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SkillGrid from '../components/SkillGrid.astro';
+import AbilityGrid from '../components/AbilityGrid.astro';
+import ContactSection from '../components/ContactSection.astro';
+
+const title = 'Om Css Hardwood — underleverandør af hårdttræ';
+const description =
+  'Css Hardwood er en enkeltmandsvirksomhed, der leverer hårdttræ til den danske møbelindustri: planker, kantskårede planker, svejfede emner, færdige komponenter og meget mere.';
+---
+
+<Layout title={title} description={description}>
+  <section class="mx-auto max-w-3xl px-4 py-16 md:px-6 md:py-24">
+    <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-forest-600">Om mig</p>
+    <h1 class="text-4xl font-semibold leading-tight md:text-5xl">
+      Underleverandør af hårdttræ til møbelindustrien
+    </h1>
+    <div class="mt-8 space-y-5 text-lg text-muted">
+      <p>
+        Jeg arbejder uden lager og leverer direkte til kunden for at minimere omkostningerne og
+        forblive konkurrencedygtig.
+      </p>
+      <p>
+        Jeg leverer direkte fra savværk og fabrik til møbelfabrik, og jeg sourcer hovedsageligt i
+        Østeuropa (Slovakiet, Polen, Slovenien, Kroatien, Bosnien, Serbien) samt Italien og
+        Tyskland.
+      </p>
+      <p>
+        Jeg er specialiseret i emne-specifikationer i eg, bøg og ask og samarbejder med partnere,
+        der hver især mestrer forskellige træsorter. Jeg tilbyder også faconskårne emner efter
+        tegning eller skabelon.
+      </p>
+    </div>
+  </section>
+
+  <SkillGrid />
+
+  <section class="mx-auto max-w-3xl px-4 py-8 md:px-6">
+    <h2 class="text-3xl font-semibold md:text-4xl">Ekspert i træ — kvaliteter og processer</h2>
+    <div class="mt-6 space-y-5 text-muted">
+      <p>
+        Noget af det vigtigste, når du køber træ, er at få den kvalitet, du skal bruge, til den
+        rette pris. Det kan også være en kompliceret opgave at vælge den rette proces, der
+        minimerer omkostninger og spild. Jeg er ekspert i trækvaliteter og vejleder dig til den
+        bedste proces, så du får præcis det, du har brug for, til den bedste pris.
+      </p>
+      <p>Det er altid muligt at få en prøveordre.</p>
+    </div>
+  </section>
+
+  <AbilityGrid />
+
+  <section class="mx-auto max-w-3xl px-4 pb-8 md:px-6">
+    <h2 class="text-2xl font-semibold">Lager og særlige partier</h2>
+    <div class="mt-6 space-y-5 text-muted">
+      <p>
+        Som udgangspunkt er jeg ikke lagerførende på europæisk hårdttræ — konceptet er at holde
+        omkostningerne nede og priserne konkurrencedygtige.
+      </p>
+      <p>
+        Løbende vil der dog være enkelte partier i særlige dimensioner, f.eks. egeemner, som
+        annonceres i mit nyhedsbrev.
+      </p>
+    </div>
+  </section>
+
+  <ContactSection />
+</Layout>

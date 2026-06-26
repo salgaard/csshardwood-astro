@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://csshardwood.dk/sitemap-index.xml

@@ -1,0 +1,48 @@
+---
+const abilities = [
+  'Planker',
+  'Blokvarer',
+  'Savskårede emner',
+  'Kantskårede planker',
+  'Komponenter',
+  'Svejfede emner',
+  'Jernbanesveller',
+  'Dampbøjede komponenter og emner',
+  'Limtræsplader med gennemgående lameller',
+  'Fingerskarede limtræsplader',
+];
+---
+
+<section class="mx-auto max-w-6xl px-4 py-16 md:px-6">
+  <div class="grid items-center gap-10 md:grid-cols-2">
+    <div>
+      <h2 class="text-3xl font-semibold md:text-4xl">Jeg kan det meste med hårdttræ</h2>
+      <p class="mt-4 text-muted">
+        Fra rå blokvarer til færdige, faconskårne komponenter. Er du i tvivl, om jeg kan levere
+        det, du har brug for — så spørg mig endelig.
+      </p>
+      <a
+        href="/#kontakt"
+        class="mt-6 inline-block rounded-full bg-forest-600 px-5 py-3 text-sm font-semibold text-white hover:bg-forest-700"
+        >Spørg mig</a
+      >
+    </div>
+
+    <ul class="grid grid-cols-1 gap-x-6 gap-y-2 rounded-2xl border border-wood-100 bg-forest-50 p-6 sm:grid-cols-2">
+      {
+        abilities.map((item) => (
+          <li class="flex items-start gap-2 text-sm">
+            <svg class="mt-0.5 h-5 w-5 flex-none text-forest-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 9.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span>{item}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

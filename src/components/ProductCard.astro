@@ -1,0 +1,44 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  image: string | null;
+  alt: string;
+  loading?: 'eager' | 'lazy';
+}
+const { href, title, image, alt, loading = 'lazy' } = Astro.props;
+---
+
+<a
+  href={href}
+  class="group relative block overflow-hidden rounded-2xl border border-wood-100 bg-wood-50 shadow-sm transition hover:shadow-md"
+>
+  <div class="aspect-[4/3] overflow-hidden">
+    {
+      image ? (
+        <img
+          src={image}
+          alt={alt}
+          loading={loading}
+          width="640"
+          height="480"
+          class="img-zoom h-full w-full object-cover"
+        />
+      ) : (
+        <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-wood-200 to-wood-400">
+          <svg class="h-12 w-12 text-wood-700/50" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 5h18v3H3zM3 10.5h18v3H3zM3 16h18v3H3z" />
+          </svg>
+        </div>
+      )
+    }
+  </div>
+  <div
+    class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-wood-900/80 to-transparent p-4 pt-10"
+  >
+    <h3 class="font-serif text-lg font-semibold leading-tight text-white">{title}</h3>
+    <span class="mt-1 inline-block text-sm text-wood-100 opacity-90 group-hover:underline">
+      Se mere →
+    </span>
+  </div>
+</a>

@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import ProductCard from './ProductCard.astro';
+
+const products = (await getCollection('products')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<section class="mx-auto max-w-6xl px-4 py-16 md:px-6">
+  <div class="mb-10 text-center">
+    <h2 class="text-3xl font-semibold md:text-4xl">Produkter</h2>
+    <p class="mx-auto mt-3 max-w-2xl text-muted">
+      Hårdttræ i mange former — fra emner og planker til færdige komponenter. Spørg endelig,
+      hvis du ikke finder det, du leder efter.
+    </p>
+  </div>
+  <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      products.map((p, i) => (
+        <ProductCard
+          href={`/produkt/${p.id}`}
+          title={p.data.title}
+          image={p.data.image}
+          alt={p.data.imageAlt}
+          loading={i < 3 ? 'eager' : 'lazy'}
+        />
+      ))
+    }
+  </div>
+</section>

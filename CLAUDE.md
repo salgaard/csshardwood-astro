@@ -1,22 +1,47 @@
-## Development
+# CSS Hardwood — project guide
 
-When starting the dev server, use background mode:
+Static marketing site for **Css Hardwood ApS**, the one-man hardwood business of
+**Peter Svinding** — a B2B supplier of hardwood (eg, bøg, ask, sipo m.fl.) to the Danish
+furniture industry. Replaces an old Blazor WASM site that had broken SEO.
 
-```
-astro dev --background
-```
+Production: https://csshardwood.dk · Images CDN: https://static.csshardwood.dk
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+## Stack
+- **Astro** (static output) + **TypeScript** (strict). No React/Vue — plain `.astro`.
+- **Tailwind CSS v4** via the Vite plugin (`@tailwindcss/vite`). Global stylesheet:
+  `src/styles/global.css` (`@import "tailwindcss";` + design tokens in `@theme`).
+- **@astrojs/sitemap** for `sitemap.xml`.
+- Product data: **content collection** in `src/content/products/` (one file per
+  category), schema in `src/content.config.ts`.
 
-## Documentation
+## Commands
+- `npm run dev` — dev server (use `astro dev --background` per harness; manage with
+  `astro dev stop|status|logs`).
+- `npm run build` — static build to `dist/`.
+- `npm run preview` — serve the built `dist/`.
 
-Full documentation: https://docs.astro.build
+## Standing rules (IMPORTANT — these are product decisions, not style preferences)
+1. **First-person singular Danish voice.** It is a solo company. Write "jeg / min / mig",
+   never "vi / vores / os". The legal entity name "Css Hardwood ApS" stays as-is in
+   footer, policies and JSON-LD.
+2. **No Holz Braun, no American wood.** The Holz Braun partnership ended. Never mention
+   Holz Braun, link holz-braun.com, or reference American oak/walnut or the Bremerhaven
+   stock. Those 4 product categories are deliberately excluded.
+3. **SEO is the whole point.** Every page must have a unique `<title>`, meta description,
+   `<link rel="canonical">`, Open Graph tags, and appropriate JSON-LD. `<html lang="da">`.
+   Keep real content in the static HTML (never hide it behind client JS).
+4. **Contact:** `Peter@Svinding.dk` only. CVR 39637510, phone +45 20481527.
+5. **Images** live on `static.csshardwood.dk`. Reference by full CDN URL; always set
+   `width`/`height` + `alt`; lazy-load below the fold.
 
-Consult these guides before working on related tasks:
+## Routes (Danish slugs)
+`/` · `/om` · `/produkt/[slug]` · `/politik/persondata` · `/politik/cookies` ·
+`/politik/handelsbetingelser`
 
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+## Reference
+The old Blazor source (content, data, image paths) lives in the sibling folder
+`../CssHardwoodStatic` — read-only reference, do not modify.
+
+## Deployment
+GitHub Actions on push to `master`: build → `aws s3 sync dist/` → CloudFront invalidation.
+Same S3 bucket + CloudFront distribution as the old site.

@@ -1,1 +1,68 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ---- Design tokens (Tailwind v4 @theme) -------------------------------- *
+ * Hardwood identity, modernized: warm cream paper, rich wood browns,
+ * a muted forest-green accent, warm charcoal ink. Fraunces (craft serif)
+ * for headings, Inter for body.
+ * ----------------------------------------------------------------------- */
+@theme {
+  --color-cream: #fbf8f1;
+  --color-sand: #f1e7d6;
+
+  --color-wood-50: #faf4ec;
+  --color-wood-100: #f1e4d3;
+  --color-wood-200: #e3c9aa;
+  --color-wood-300: #d0a87b;
+  --color-wood-400: #b9854f;
+  --color-wood-500: #9d6b3a;
+  --color-wood-600: #7e5530;
+  --color-wood-700: #5f4026;
+  --color-wood-800: #422c1c;
+  --color-wood-900: #2a1c12;
+
+  --color-forest-50: #eef5ef;
+  --color-forest-100: #d6e7da;
+  --color-forest-400: #5a9c6e;
+  --color-forest-500: #3f7d52;
+  --color-forest-600: #316140;
+  --color-forest-700: #264c33;
+
+  --color-ink: #241f1b;
+  --color-muted: #6b5f54;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Fraunces", "Georgia", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--color-wood-900);
+  }
+  a {
+    color: inherit;
+  }
+}
+
+/* Subtle product-image hover zoom, carried over from the old site. */
+@layer components {
+  .img-zoom {
+    transition: transform 0.3s ease-out;
+  }
+  .img-zoom:hover {
+    transform: scale(1.05);
+  }
+}

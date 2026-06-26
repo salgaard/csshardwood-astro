@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description, image, type, jsonLd } = Astro.props;
+
+// Site-wide organisation schema (present on every page).
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Css Hardwood ApS',
+  url: 'https://csshardwood.dk',
+  email: 'Peter@Svinding.dk',
+  telephone: '+4520481527',
+  vatID: 'DK39637510',
+  areaServed: 'DK',
+  founder: { '@type': 'Person', name: 'Peter Svinding' },
+  description:
+    'Underleverandør af hårdttræ til den danske møbelindustri. Levering direkte fra savværk til produktion.',
+};
+
+const pageSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const schemas = [organization, ...pageSchemas];
+---
+
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://static.csshardwood.dk" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <Seo title={title} description={description} image={image} type={type} jsonLd={schemas} />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <Header />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
