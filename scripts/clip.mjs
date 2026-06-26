@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const out = process.argv[2] || '.';
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+await p.goto('http://localhost:4321/', { waitUntil: 'networkidle' });
+const el = p.locator('h2:has-text("Jeg kender mit træ")').locator('xpath=ancestor::section').first();
+await el.scrollIntoViewIfNeeded();
+await p.waitForTimeout(500);
+await el.screenshot({ path: `${out}/skillgrid.png` });
+await b.close();
+console.log('done');

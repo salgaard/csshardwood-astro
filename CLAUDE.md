@@ -34,6 +34,15 @@ Production: https://csshardwood.dk · Images CDN: https://static.csshardwood.dk
 5. **Images** live on `static.csshardwood.dk`. Reference by full CDN URL; always set
    `width`/`height` + `alt`; lazy-load below the fold.
 
+## Skrivestil / writing voice (see `docs/writing-style.md` for the full guide)
+The copy must read like **Peter** wrote it — not an agency or an AI. He runs a successful
+20+ year hardwood business on trust and word-of-mouth, so the site is calm and informative,
+**not a sales funnel**. Key rules:
+- Warm, personal, quietly confident; helpful but never pushy or desperate.
+- Danish *klarsprog*: plain words, active voice, short sentences, concrete specifics.
+- **No AI/marketing tells:** no em-dash sprinkling, no buzzwords ("den rette løsning",
+  "skræddersyet", "i en verden hvor…"), no hollow superlatives, no pressuring CTAs.
+
 ## Routes (Danish slugs)
 `/` · `/om` · `/produkt/[slug]` · `/politik/persondata` · `/politik/cookies` ·
 `/politik/handelsbetingelser`

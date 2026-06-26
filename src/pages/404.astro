@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = 'Siden findes ikke | Css Hardwood';
+const description = 'Siden, du leder efter, findes ikke. Gå til forsiden, eller kontakt mig.';
+---
+
+<Layout title={title} description={description}>
+  <section class="mx-auto flex max-w-2xl flex-col items-start px-4 py-24 md:px-6 md:py-32">
+    <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-forest-600">404</p>
+    <h1 class="text-4xl font-semibold md:text-5xl">Den side fandt jeg ikke</h1>
+    <p class="mt-6 text-lg text-muted">
+      Siden, du leder efter, findes ikke eller er flyttet. Du kan gå tilbage til forsiden, eller
+      skrive til mig, hvis du leder efter noget bestemt.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="/"
+        class="rounded-full bg-forest-600 px-6 py-3 text-sm font-semibold text-white hover:bg-forest-700"
+        >Til forsiden</a
+      >
+      <a
+        href="mailto:Peter@Svinding.dk"
+        class="rounded-full border border-wood-300 px-6 py-3 text-sm font-semibold text-wood-900 hover:bg-wood-50"
+        >Skriv til mig</a
+      >
+    </div>
+  </section>
+</Layout>

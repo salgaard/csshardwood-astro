@@ -2,22 +2,22 @@
 const items = [
   {
     title: 'Levering uden lager',
-    body: 'Jeg holder omkostningerne nede ved at sende direkte fra savværk og leverandør til dig — uden dyrt mellemlager.',
+    body: 'Jeg har ikke noget lager. I stedet sender jeg træet direkte fra savværket til dig. Det holder prisen nede.',
     icon: 'M3 7h11v8H3zM14 10h4l3 3v2h-7zM7 18.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm12 0a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z',
   },
   {
-    title: 'Mere end 20 års erfaring',
-    body: 'Min service bygger på over 20 års erfaring og tæt, opbygget tillid til mine leverandører i hele Europa.',
+    title: 'Over 20 års erfaring',
+    body: 'Jeg har handlet med hårdttræ i mere end 20 år og kender mine leverandører i hele Europa personligt.',
     icon: 'M12 2 9.2 8.6 2 9.3l5.5 4.7L5.8 21 12 17.3 18.2 21l-1.7-7 5.5-4.7-7.2-.7L12 2Z',
   },
   {
     title: 'FSC-certificeret',
-    body: 'Spørg efter mine FSC-certificerede produkter. Primært eg, bøg og mahogni kan leveres FSC-certificeret.',
-    icon: 'M12 3C8 7 6 10 6 14a6 6 0 0 0 12 0c0-4-2-7-6-11Z',
+    body: 'Meget af mit træ kan leveres FSC-certificeret. Primært eg, bøg og mahogni. Spørg mig endelig.',
+    logo: 'https://static.csshardwood.dk/images/fsc-wide.svg',
   },
   {
     title: 'Personlig rådgivning',
-    body: 'Du taler altid direkte med mig. Jeg hjælper dig med at vælge den rette kvalitet og den proces, der passer bedst til dine produkter.',
+    body: 'Du taler altid med mig selv. Jeg hjælper dig gerne med at finde den kvalitet og den fremgangsmåde, der passer til det, du laver.',
     icon: 'M4 4h16v11H7l-3 3V4Z',
   },
 ];
@@ -25,22 +25,32 @@ const items = [
 
 <section class="mx-auto max-w-6xl px-4 py-16 md:px-6">
   <div class="mb-10 max-w-2xl">
-    <h2 class="text-3xl font-semibold md:text-4xl">Ekspert i hårdttræ — kvaliteter og løsninger</h2>
+    <h2 class="text-3xl font-semibold md:text-4xl">Jeg kender mit træ</h2>
     <p class="mt-3 text-muted">
-      Det vigtigste, når du køber træ, er at få netop den kvalitet, du skal bruge, til den rette
-      pris. Jeg er ekspert i trækvaliteter og vejleder dig til den bedste løsning. En prøveordre er
-      altid en mulighed.
+      Når du køber træ, handler det om at få netop den kvalitet, du skal bruge, til en fair pris.
+      Det har jeg arbejdet med i over 20 år, og jeg hjælper dig gerne med at vælge rigtigt.
     </p>
   </div>
   <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
     {
       items.map((item) => (
         <div class="rounded-2xl border border-wood-100 bg-white p-6 shadow-sm">
-          <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-forest-50 text-forest-600">
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d={item.icon} />
-            </svg>
-          </div>
+          {item.logo ? (
+            <img
+              src={item.logo}
+              alt="FSC-certificeret"
+              width="120"
+              height="60"
+              loading="lazy"
+              class="h-11 w-auto"
+            />
+          ) : (
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-forest-50 text-forest-600">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d={item.icon} />
+              </svg>
+            </div>
+          )}
           <h3 class="mt-4 text-lg font-semibold">{item.title}</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
         </div>
