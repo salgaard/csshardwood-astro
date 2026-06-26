@@ -24,9 +24,10 @@ Production: https://csshardwood.dk · Images CDN: https://static.csshardwood.dk
 1. **First-person singular Danish voice.** It is a solo company. Write "jeg / min / mig",
    never "vi / vores / os". The legal entity name "CSS Hardwood ApS" stays as-is in
    footer, policies and JSON-LD.
-2. **No Holz Braun, no American wood.** The Holz Braun partnership ended. Never mention
-   Holz Braun, link holz-braun.com, or reference American oak/walnut or the Bremerhaven
-   stock. Those 4 product categories are deliberately excluded.
+2. **No Holz Braun.** The Holz Braun partnership ended. Never mention Holz Braun, link
+   holz-braun.com, or reference the Bremerhaven stock — Peter sources independently now.
+   **Amerikansk valnød** (emner, planker, kantskårede planker) *is* sold and may be
+   featured. **Amerikansk eg** is not currently listed (that category stays excluded).
 3. **SEO is the whole point.** Every page must have a unique `<title>`, meta description,
    `<link rel="canonical">`, Open Graph tags, and appropriate JSON-LD. `<html lang="da">`.
    Keep real content in the static HTML (never hide it behind client JS).
