@@ -7,7 +7,7 @@ up again after months away.
 
 ## 1. What this is
 
-A static marketing site for **Css Hardwood ApS** (Peter Svinding's one-man hardwood
+A static marketing site for **CSS Hardwood ApS** (Peter Svinding's one-man hardwood
 business), built with **Astro** + **Tailwind CSS v4**. It replaces the old Blazor
 WebAssembly site, whose content was invisible to Google. Astro outputs plain static HTML,
 so SEO works properly now.
@@ -149,11 +149,13 @@ switch to GitHub OIDC, but that's optional and more involved.)
   the bucket, provides HTTPS and caches globally. `csshardwood.dk` (DNS) points here. After
   each deploy the workflow runs a CloudFront invalidation (`/*`) so visitors get the new
   version right away.
-  - **Directory routing:** the S3 origin doesn't resolve `/om` → `/om/index.html` on its own,
-    so a CloudFront **viewer-request function** (`csshardwood-index-rewrite`, source in
-    `infra/cloudfront-rewrite.js`) appends `index.html` to directory URIs. Without it, sub-page
-    links break. To change it: edit the function in the CloudFront console (Functions), or
-    `aws cloudfront create-function`/`publish-function` then re-associate.
+  - **Viewer-request function** (`csshardwood-index-rewrite`, source in
+    `infra/cloudfront-rewrite.js`) does two things: (1) **301-redirects `www.csshardwood.dk`
+    → `csshardwood.dk`** so the canonical host wins, and (2) appends `index.html` to directory
+    URIs (the S3 origin doesn't resolve `/om` → `/om/index.html` on its own; without it,
+    sub-page links break). Both `www` and apex are aliases on this same distribution. To
+    change it: edit `infra/cloudfront-rewrite.js`, then `aws cloudfront update-function`
+    + `publish-function` (it stays associated, so no re-association needed).
   - **404 handling:** custom error responses map S3 403/404 → `/404.html` with a 404 status
     (replacing the old Blazor SPA-fallback that sent everything to `/index.html`).
 - **Separate image CDN `static.csshardwood.dk`** — product photos live here, *not* in this

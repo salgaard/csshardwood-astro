@@ -8,6 +8,12 @@ const products = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    // Optional longer body shown under the short description on the product page.
+    // Each string is one paragraph. Concrete buyer info: dimensions, drying, quality,
+    // FSC, origin, use. Written in Peter's voice (see docs/writing-style.md).
+    body: z.array(z.string()).default([]),
+    // Slugs of related product files (without .json) for internal linking.
+    related: z.array(z.string()).default([]),
     seoTitle: z.string(),
     seoDescription: z.string(),
     image: z.string().url().nullable(),

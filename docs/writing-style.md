@@ -5,7 +5,7 @@ not like a marketing agency or an AI.
 
 ## Who is talking, and why
 
-Css Hardwood is **Peter Svinding** — one person who has supplied hardwood to the Danish
+CSS Hardwood is **Peter Svinding** — one person who has supplied hardwood to the Danish
 furniture industry for 20+ years. The business is successful and built on personal
 relationships and word-of-mouth; most customers come from real life, recommendations, and
 people he has met.

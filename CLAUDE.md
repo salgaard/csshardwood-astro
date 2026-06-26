@@ -1,6 +1,6 @@
 # CSS Hardwood — project guide
 
-Static marketing site for **Css Hardwood ApS**, the one-man hardwood business of
+Static marketing site for **CSS Hardwood ApS**, the one-man hardwood business of
 **Peter Svinding** — a B2B supplier of hardwood (eg, bøg, ask, sipo m.fl.) to the Danish
 furniture industry. Replaces an old Blazor WASM site that had broken SEO.
 
@@ -22,7 +22,7 @@ Production: https://csshardwood.dk · Images CDN: https://static.csshardwood.dk
 
 ## Standing rules (IMPORTANT — these are product decisions, not style preferences)
 1. **First-person singular Danish voice.** It is a solo company. Write "jeg / min / mig",
-   never "vi / vores / os". The legal entity name "Css Hardwood ApS" stays as-is in
+   never "vi / vores / os". The legal entity name "CSS Hardwood ApS" stays as-is in
    footer, policies and JSON-LD.
 2. **No Holz Braun, no American wood.** The Holz Braun partnership ended. Never mention
    Holz Braun, link holz-braun.com, or reference American oak/walnut or the Bremerhaven

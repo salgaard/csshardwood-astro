@@ -18,19 +18,32 @@ const { title, description, image, type, jsonLd } = Astro.props;
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'Css Hardwood ApS',
+  name: 'CSS Hardwood ApS',
+  alternateName: 'CSS Hardwood',
+  legalName: 'CSS Hardwood ApS',
   url: 'https://csshardwood.dk',
+  logo: 'https://csshardwood.dk/favicon.svg',
   email: 'Peter@Svinding.dk',
   telephone: '+4520481527',
   vatID: 'DK39637510',
-  areaServed: 'DK',
+  areaServed: { '@type': 'Country', name: 'Danmark' },
   founder: { '@type': 'Person', name: 'Peter Svinding' },
   description:
     'Underleverandør af hårdttræ til den danske møbelindustri. Levering direkte fra savværk til produktion.',
 };
 
+// Site-wide website schema (helps Google show the brand/site name).
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'CSS Hardwood',
+  url: 'https://csshardwood.dk',
+  inLanguage: 'da-DK',
+  publisher: { '@type': 'Organization', name: 'CSS Hardwood ApS' },
+};
+
 const pageSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
-const schemas = [organization, ...pageSchemas];
+const schemas = [organization, website, ...pageSchemas];
 ---
 
 <!doctype html>

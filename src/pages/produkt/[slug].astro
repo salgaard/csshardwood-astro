@@ -12,7 +12,13 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { title, description, seoTitle, seoDescription, image, imageAlt, gallery } = entry.data;
+const { title, description, body, related, seoTitle, seoDescription, image, gallery } = entry.data;
+
+// Resolve related products (by slug) for internal linking, preserving the listed order.
+const allProducts = await getCollection('products');
+const relatedProducts = related
+  .map((slug) => allProducts.find((p) => p.id === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
 const productSchema: Record<string, unknown> = {
   '@context': 'https://schema.org',
@@ -20,7 +26,7 @@ const productSchema: Record<string, unknown> = {
   name: title,
   description: seoDescription,
   category: 'Hårdttræ',
-  brand: { '@type': 'Brand', name: 'Css Hardwood' },
+  brand: { '@type': 'Brand', name: 'CSS Hardwood' },
   ...(image ? { image } : {}),
 };
 
@@ -72,6 +78,16 @@ const breadcrumbSchema = {
     </header>
 
     {
+      body.length > 0 && (
+        <div class="mt-8 max-w-3xl space-y-5 text-muted">
+          {body.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+      )
+    }
+
+    {
       gallery.length > 0 ? (
         <div class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {gallery.map((img, i) => (
@@ -91,6 +107,27 @@ const breadcrumbSchema = {
         <p class="mt-12 rounded-2xl border border-wood-100 bg-wood-50 p-6 text-muted">
           Jeg har ikke billeder af den her lige nu.
         </p>
+      )
+    }
+
+    {
+      relatedProducts.length > 0 && (
+        <aside class="mt-16 border-t border-wood-100 pt-10">
+          <h2 class="text-2xl font-semibold">Andre varer</h2>
+          <ul class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {relatedProducts.map((p) => (
+              <li>
+                <a
+                  href={`/produkt/${p.id}`}
+                  class="block rounded-2xl border border-wood-100 bg-wood-50 p-5 hover:border-wood-300 hover:bg-wood-100"
+                >
+                  <span class="font-semibold text-ink">{p.data.title}</span>
+                  <span class="mt-1 block text-sm text-muted">{p.data.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
       )
     }
   </article>

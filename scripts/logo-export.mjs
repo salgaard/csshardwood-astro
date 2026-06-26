@@ -1,4 +1,4 @@
-// Export the Css Hardwood logo to PNG at several sizes.
+// Export the CSS Hardwood logo to PNG at several sizes.
 // Renders the wordmark in the real brand font (Fraunces) via Chromium so the PNGs match
 // the live site exactly, then exports transparent wordmarks (color + light) and the
 // square mark. Run: npm run logo  (output -> brand/logo/)
@@ -22,7 +22,7 @@ function wordmarkHtml(cssColor, hwColor) {
     .css{color:${cssColor}}
     .hw{color:${hwColor}}
   </style></head>
-  <body><span id="wm"><span class="css">Css</span><span class="hw"> Hardwood</span></span></body></html>`;
+  <body><span id="wm"><span class="css">CSS</span><span class="hw"> Hardwood</span></span></body></html>`;
 }
 
 const markSvg = readFileSync('public/favicon.svg', 'utf8');
@@ -67,9 +67,9 @@ async function exportMark(sizes) {
   }
 }
 
-// color: for light backgrounds (green Css + ink Hardwood)
+// color: for light backgrounds (green CSS + ink Hardwood)
 await exportWordmark('csshardwood-wordmark-color', '#316140', '#2a1c12', [64, 128, 256, 512, 1024]);
-// light: for dark backgrounds (brighter green Css + white Hardwood)
+// light: for dark backgrounds (brighter green CSS + white Hardwood)
 await exportWordmark('csshardwood-wordmark-light', '#5a9c6e', '#ffffff', [64, 128, 256, 512, 1024]);
 await exportMark([32, 64, 128, 256, 512, 1024]);
 
