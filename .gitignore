@@ -2,6 +2,8 @@
 dist/
 # generated types
 .astro/
+# generated logo PNGs (hosted on static.csshardwood.dk/new-logos/)
+brand/logo/
 
 # dependencies
 node_modules/

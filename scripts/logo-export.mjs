@@ -68,10 +68,10 @@ async function exportMark(sizes) {
 }
 
 // color: for light backgrounds (green CSS + ink Hardwood)
-await exportWordmark('csshardwood-wordmark-color', '#316140', '#2a1c12', [64, 128, 256, 512, 1024]);
+await exportWordmark('csshardwood-wordmark-color', '#316140', '#2a1c12', [64, 128, 256, 512, 1024, 2048]);
 // light: for dark backgrounds (brighter green CSS + white Hardwood)
-await exportWordmark('csshardwood-wordmark-light', '#5a9c6e', '#ffffff', [64, 128, 256, 512, 1024]);
-await exportMark([32, 64, 128, 256, 512, 1024]);
+await exportWordmark('csshardwood-wordmark-light', '#5a9c6e', '#ffffff', [64, 128, 256, 512, 1024, 2048]);
+await exportMark([32, 64, 128, 256, 512, 1024, 2048]);
 
 await browser.close();
 console.log('done -> ' + OUT);
