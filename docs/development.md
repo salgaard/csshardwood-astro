@@ -145,9 +145,17 @@ switch to GitHub OIDC, but that's optional and more involved.)
 
 - **S3 bucket `csshardwood-static-app`** — holds the built site (`dist/` contents). This
   is what the deploy uploads to. Safe to overwrite; it's regenerated from this repo.
-- **CloudFront distribution** — sits in front of the bucket, provides HTTPS and caches
-  globally. `csshardwood.dk` (DNS) points here. After each deploy the workflow runs a
-  CloudFront invalidation (`/*`) so visitors get the new version right away.
+- **CloudFront distribution** (ID `E2W4J6Y9A9JF7K`, region `eu-north-1`) — sits in front of
+  the bucket, provides HTTPS and caches globally. `csshardwood.dk` (DNS) points here. After
+  each deploy the workflow runs a CloudFront invalidation (`/*`) so visitors get the new
+  version right away.
+  - **Directory routing:** the S3 origin doesn't resolve `/om` → `/om/index.html` on its own,
+    so a CloudFront **viewer-request function** (`csshardwood-index-rewrite`, source in
+    `infra/cloudfront-rewrite.js`) appends `index.html` to directory URIs. Without it, sub-page
+    links break. To change it: edit the function in the CloudFront console (Functions), or
+    `aws cloudfront create-function`/`publish-function` then re-associate.
+  - **404 handling:** custom error responses map S3 403/404 → `/404.html` with a 404 status
+    (replacing the old Blazor SPA-fallback that sent everything to `/index.html`).
 - **Separate image CDN `static.csshardwood.dk`** — product photos live here, *not* in this
   repo. The site references them by full URL. If you add product photos, upload them there
   (likely its own S3 bucket/CloudFront) and reference the URL in the product JSON.
