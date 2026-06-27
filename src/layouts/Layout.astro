@@ -14,20 +14,50 @@ interface Props {
 
 const { title, description, image, type, jsonLd } = Astro.props;
 
-// Site-wide organisation schema (present on every page).
-const organization = {
+// Site-wide business schema (present on every page). A stable @id lets other nodes
+// (e.g. the Product offers.seller on product pages) reference this same entity.
+const business = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': 'LocalBusiness',
+  '@id': 'https://csshardwood.dk/#business',
   name: 'CSS Hardwood ApS',
   alternateName: 'CSS Hardwood',
   legalName: 'CSS Hardwood ApS',
   url: 'https://csshardwood.dk',
   logo: 'https://static.csshardwood.dk/new-logos/csshardwood-wordmark-color-512.png',
+  image: 'https://static.csshardwood.dk/new-logos/csshardwood-wordmark-color-512.png',
   email: 'Peter@Svinding.dk',
   telephone: '+4520481527',
   vatID: 'DK39637510',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Vindegade 78 B, 1. 1',
+    postalCode: '5000',
+    addressLocality: 'Odense C',
+    addressCountry: 'DK',
+  },
   areaServed: { '@type': 'Country', name: 'Danmark' },
-  founder: { '@type': 'Person', name: 'Peter Svinding' },
+  founder: { '@type': 'Person', '@id': 'https://csshardwood.dk/#peter', name: 'Peter Svinding' },
+  knowsAbout: [
+    'Eg',
+    'Amerikansk valnød',
+    'Bøg',
+    'Ask',
+    'Sipo mahogni',
+    'Amerikansk eg',
+    'Planker',
+    'Kantskårede planker',
+    'Emner',
+    'Blokvarer',
+    'Komponenter',
+    'Svejfede emner',
+    'Dampbøjet træ',
+    'Jernbanesveller',
+    'Limtræsplader',
+  ],
+  sameAs: [
+    'https://www.proff.dk/firma/css-hardwood-aps/odense-c/t%C3%B8mmer-tr%C3%A6last-og-byggevarer-agentur-og-engros/GXHCX5I10LA',
+  ],
   description:
     'Underleverandør af hårdttræ til den danske møbelindustri. Levering direkte fra savværk til produktion.',
 };
@@ -39,11 +69,11 @@ const website = {
   name: 'CSS Hardwood',
   url: 'https://csshardwood.dk',
   inLanguage: 'da-DK',
-  publisher: { '@type': 'Organization', name: 'CSS Hardwood ApS' },
+  publisher: { '@id': 'https://csshardwood.dk/#business' },
 };
 
 const pageSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
-const schemas = [organization, website, ...pageSchemas];
+const schemas = [business, website, ...pageSchemas];
 ---
 
 <!doctype html>

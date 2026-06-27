@@ -1,15 +1,17 @@
 ---
-const abilities = [
-  'Planker',
-  'Blokvarer',
-  'Savskårne emner',
-  'Kantskårede planker',
-  'Komponenter',
-  'Svejfede emner',
-  'Jernbanesveller',
-  'Dampbøjede komponenter og emner',
-  'Limtræsplader med gennemgående lameller',
-  'Fingerskarrede limtræsplader',
+// href links to the matching product page where one exists (hover-only styling, so the
+// list looks unchanged at rest). Items without a matching page stay plain text.
+const abilities: { label: string; href?: string }[] = [
+  { label: 'Planker', href: '/produkt/planker-amerikansk-valnoed' },
+  { label: 'Blokvarer', href: '/produkt/blokvarer-eg' },
+  { label: 'Savskårne emner', href: '/produkt/emner-europaeisk-eg' },
+  { label: 'Kantskårede planker', href: '/produkt/kantskaarede-planker-amerikansk-valnoed' },
+  { label: 'Komponenter', href: '/produkt/komponenter' },
+  { label: 'Svejfede emner', href: '/produkt/svejfede-emner' },
+  { label: 'Jernbanesveller', href: '/produkt/boegesveller' },
+  { label: 'Dampbøjede komponenter og emner', href: '/produkt/dampboejet-trae' },
+  { label: 'Limtræsplader med gennemgående lameller' },
+  { label: 'Fingerskarrede limtræsplader' },
 ];
 ---
 
@@ -39,7 +41,13 @@ const abilities = [
                 clip-rule="evenodd"
               />
             </svg>
-            <span>{item}</span>
+            {item.href ? (
+              <a href={item.href} class="hover:text-forest-700 hover:underline">
+                {item.label}
+              </a>
+            ) : (
+              <span>{item.label}</span>
+            )}
           </li>
         ))
       }

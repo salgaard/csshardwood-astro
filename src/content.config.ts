@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection} from 'astro:content';
+import { z } from 'astro/zod'
 import { glob } from 'astro/loaders';
 
 // One JSON file per product category in src/content/products/.
@@ -8,6 +9,9 @@ const products = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    // Wood species (Danish), e.g. "Amerikansk valnød". Emitted as schema.org `material`
+    // on the product page. Optional: omit for categories spanning multiple species.
+    material: z.string().optional(),
     // Optional longer body shown under the short description on the product page.
     // Each string is one paragraph. Concrete buyer info: dimensions, drying, quality,
     // FSC, origin, use. Written in Peter's voice (see docs/writing-style.md).

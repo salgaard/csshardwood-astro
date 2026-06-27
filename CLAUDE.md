@@ -26,8 +26,8 @@ Production: https://csshardwood.dk · Images CDN: https://static.csshardwood.dk
    footer, policies and JSON-LD.
 2. **No Holz Braun.** The Holz Braun partnership ended. Never mention Holz Braun, link
    holz-braun.com, or reference the Bremerhaven stock — Peter sources independently now.
-   **Amerikansk valnød** (emner, planker, kantskårede planker) *is* sold and may be
-   featured. **Amerikansk eg** is not currently listed (that category stays excluded).
+   **Amerikansk valnød** (emner, planker, kantskårede planker) and **amerikansk eg**
+   (kantskårede planker) *are* sold and may be featured — just never tied to Holz Braun.
 3. **SEO is the whole point.** Every page must have a unique `<title>`, meta description,
    `<link rel="canonical">`, Open Graph tags, and appropriate JSON-LD. `<html lang="da">`.
    Keep real content in the static HTML (never hide it behind client JS).
@@ -43,6 +43,19 @@ The copy must read like **Peter** wrote it — not an agency or an AI. He runs a
 - Danish *klarsprog*: plain words, active voice, short sentences, concrete specifics.
 - **No AI/marketing tells:** no em-dash sprinkling, no buzzwords ("den rette løsning",
   "skræddersyet", "i en verden hvor…"), no hollow superlatives, no pressuring CTAs.
+
+## Code & docs indexing (jcodemunch / jdocmunch)
+Both indexes already exist for this repo under the id **`local/csshardwood-astro`**.
+- **Always use local indexing** — never index this repo from GitHub. jcodemunch:
+  `index_folder` with `identity_mode: "local"`; jdocmunch: `index_local`.
+- **Navigate code with jcodemunch** (symbols, references, outlines) instead of
+  Read/Grep/Glob/Bash — `Read` only the file you're about to edit.
+- **Navigate docs/markdown with jdocmunch** (`search_sections`, `get_section`) instead
+  of reading whole `.md` files — `Read` only when editing, after finding the section.
+- **After editing files, refresh the affected index** so navigation stays accurate:
+  - changed `.ts`/`.js`/`.json`/`.astro` (code/data) → jcodemunch `index_file` (single
+    file) or incremental `index_folder` (bulk).
+  - changed `.md`/`.txt` (e.g. this file, `docs/*`) → jdocmunch incremental `index_local`.
 
 ## Routes (Danish slugs)
 `/` · `/om` · `/produkt/[slug]` · `/politik/persondata`

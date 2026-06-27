@@ -1,5 +1,6 @@
 {
   "title": "Bøgesveller",
+  "material": "Bøg",
   "description": "Bøgesveller til togskinner og jernbanespor, skåret i kraftige dimensioner.",
   "body": [
     "Bøgesveller er kraftige bjælker af bøg til togskinner og jernbanespor. De skæres i solide dimensioner, så de kan bære og holde i mange år.",
@@ -10,7 +11,7 @@
   "seoDescription": "Bøgesveller til togskinner og jernbanespor i kraftige dimensioner. Leveret direkte til din virksomhed i hele Danmark.",
   "image": "https://static.csshardwood.dk/Træ/Bøgesveller/IMG_1707.jpg",
   "imageAlt": "Bøgesveller til togskinner - CSS Hardwood",
-  "order": 7,
+  "order": 10,
   "gallery": [
     { "src": "https://static.csshardwood.dk/Træ/Bøgesveller/IMG_1701.jpg", "alt": "Bøgesveller - CSS Hardwood" },
     { "src": "https://static.csshardwood.dk/Træ/Bøgesveller/IMG_1707.jpg", "alt": "Bøgesveller - CSS Hardwood" },

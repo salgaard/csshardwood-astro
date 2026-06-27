@@ -1,5 +1,6 @@
 {
   "title": "Blokvarer i Egetræ",
+  "material": "Europæisk eg",
   "description": "Egeblokvarer er en kævle, der er opsavet til planker uden kantskæring, så de fremstår med naturlig bomkant.",
   "body": [
     "Blokvarer er kævler, der er savet op til planker uden kantskæring. Planken beholder sin naturlige bomkant, og du får hele bredden af stammen med.",
@@ -11,7 +12,7 @@
   "seoDescription": "Blokvarer i egetræ. Kævler opsavet til planker med naturlig bomkant. Leveret direkte til din virksomhed.",
   "image": "https://static.csshardwood.dk/Træ/Egeblokvarer/IMG_1763.jpg",
   "imageAlt": "Blokvarer i egetræ med bomkant - CSS Hardwood",
-  "order": 10,
+  "order": 5,
   "gallery": [
     { "src": "https://static.csshardwood.dk/Træ/Egeblokvarer/IMG_0781 - Copy.jpg", "alt": "Blokvarer i eg - CSS Hardwood" },
     { "src": "https://static.csshardwood.dk/Træ/Egeblokvarer/IMG_1763.jpg", "alt": "Blokvarer i eg - CSS Hardwood" }

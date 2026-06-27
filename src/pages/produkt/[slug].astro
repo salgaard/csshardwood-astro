@@ -12,7 +12,8 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { title, description, body, related, seoTitle, seoDescription, image, gallery } = entry.data;
+const { title, description, body, related, seoTitle, seoDescription, image, gallery, material } =
+  entry.data;
 
 // Resolve related products (by slug) for internal linking, preserving the listed order.
 const allProducts = await getCollection('products');
@@ -20,14 +21,42 @@ const relatedProducts = related
   .map((slug) => allProducts.find((p) => p.id === slug))
   .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
+const productUrl = new URL(Astro.url.pathname, Astro.site).href;
+
+// Distinct, non-null quality grades present in the gallery (FAS / 1COM / Rustic).
+const grades = [...new Set(gallery.map((g) => g.quality).filter(Boolean))];
+
 const productSchema: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'Product',
+  '@id': `${productUrl}#product`,
   name: title,
   description: seoDescription,
   category: 'Hårdttræ',
+  ...(material ? { material } : {}),
   brand: { '@type': 'Brand', name: 'CSS Hardwood' },
   ...(image ? { image } : {}),
+  audience: { '@type': 'Audience', audienceType: 'B2B', name: 'Møbelindustrien' },
+  ...(grades.length
+    ? {
+        additionalProperty: grades.map((g) => ({
+          '@type': 'PropertyValue',
+          name: 'Kvalitet',
+          value: g,
+        })),
+      }
+    : {}),
+  // Quote-based B2B: the offer deliberately carries no price. It exists to connect this
+  // product to the business entity (seller.@id) — not for a price rich result.
+  offers: {
+    '@type': 'Offer',
+    availability: 'https://schema.org/InStock',
+    itemCondition: 'https://schema.org/NewCondition',
+    businessFunction: 'http://purl.org/goodrelations/v1#Sell',
+    priceCurrency: 'DKK',
+    seller: { '@id': 'https://csshardwood.dk/#business' },
+    areaServed: { '@type': 'Country', name: 'Danmark' },
+  },
 };
 
 const breadcrumbSchema = {

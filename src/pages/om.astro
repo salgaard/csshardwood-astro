@@ -7,10 +7,93 @@ import ContactSection from '../components/ContactSection.astro';
 const title = 'Om CSS Hardwood | Underleverandør af hårdttræ';
 const description =
   'CSS Hardwood er en enkeltmandsvirksomhed, der leverer hårdttræ og løvtræ til den danske møbelindustri: møbeltræ som planker, kantskårede planker, svejfede emner, færdige komponenter og meget mere.';
+
+// One source of truth: the FAQ is rendered visibly below AND fed to FAQPage JSON-LD, so the
+// on-page text always matches the structured data. Draft answers in Peter's voice.
+const faqs = [
+  {
+    q: 'Sælger du kun til virksomheder?',
+    a: 'Ja. Jeg er underleverandør til møbelproducenter og andre, der arbejder professionelt med træ. Jeg sælger ikke til private.',
+  },
+  {
+    q: 'Hvor meget skal jeg købe ad gangen?',
+    a: 'Det er svært at sige på forhånd, men 1 planke ad gangen giver ikke mening for mig, ring til mig, så kan vi finde ud af det.',
+  },
+  {
+    q: 'Hvordan ved jeg, at jeg kan stole på dig?',
+    a: 'Jeg har handlet med træ i over 20 år, og det meste af min forretning kommer fra kunder, der vender tilbage, eller fra omtale. Du taler altid med mig selv, og jeg fortæller ærligt, hvad træet kan, og hvor det kommer fra.',
+  },
+  {
+    q: 'Hvordan kan jeg vide at kvaliteten er god nok?',
+    a: 'Jeg kender mine leverandører, og de kender mig. Ved at have tæt kontakt med mine leverandører og kunder, mindsker jeg misforståelserne. Nogle gange tager jeg også selv ud og håndplukker/kvalitetstjekker.',
+  },
+  {
+    q: 'Leverer du i hele Danmark?',
+    a: 'Ja. Jeg sender træet direkte fra savværket ud til din produktion, uanset hvor i landet du ligger.',
+  },
+  {
+    q: 'Kan træet leveres FSC-certificeret?',
+    a: 'Meget af det kan, primært eg, valnød, bøg og mahogni. Spørg mig, så siger jeg, hvad der er muligt for den vare, du skal bruge.',
+  },
+  {
+    q: 'Kan jeg få en prøve, før jeg bestiller?',
+    a: 'Ja. Du kan altid få en prøveordre, så du kan se træet, før du beslutter dig.',
+  },
+];
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': 'https://csshardwood.dk/#peter',
+  name: 'Peter Svinding',
+  jobTitle: 'Indehaver',
+  worksFor: { '@id': 'https://csshardwood.dk/#business' },
+  knowsAbout: ['Eg', 'Amerikansk valnød', 'Bøg', 'Ask', 'Sipo mahogni', 'Hårdttræ', 'Møbeltræ', 'Træhandel'],
+  sameAs: ['https://www.linkedin.com/in/peter-svinding-554aa961/'],
+};
+
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  mainEntity: { '@id': 'https://csshardwood.dk/#business' },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Hjem', item: 'https://csshardwood.dk/' },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Om',
+      item: new URL(Astro.url.pathname, Astro.site).href,
+    },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 
-<Layout title={title} description={description}>
+<Layout
+  title={title}
+  description={description}
+  jsonLd={[personSchema, aboutSchema, breadcrumbSchema, faqSchema]}
+>
   <section class="mx-auto max-w-3xl px-4 py-16 md:px-6 md:py-24">
+    <nav class="mb-6 text-sm text-muted" aria-label="Brødkrumme">
+      <a class="hover:text-forest-700" href="/">Hjem</a>
+      <span class="px-2">/</span>
+      <span class="text-ink">Om</span>
+    </nav>
     <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-forest-600">Om mig</p>
     <h1 class="text-4xl font-semibold leading-tight md:text-5xl">
       Underleverandør af hårdttræ til møbelindustrien
@@ -26,7 +109,11 @@ const description =
         kommer fra savværker i Østeuropa samt Italien og Tyskland.
       </p>
       <p>
-        Jeg handler med løvtræ til møbler, og jeg kender mest til eg, bøg og ask. Jeg arbejder
+        Jeg handler med løvtræ til møbler. Mest{' '}
+        <a class="hover:text-forest-700 hover:underline underline-offset-2" href="/produkt/emner-europaeisk-eg">eg</a> og{' '}
+        <a class="hover:text-forest-700 hover:underline underline-offset-2" href="/produkt/emner-amerikansk-valnoed">valnød</a>, men også{' '}
+        <a class="hover:text-forest-700 hover:underline underline-offset-2" href="/produkt/emner-europaeisk-boeg">bøg</a>,{' '}
+        <a class="hover:text-forest-700 hover:underline underline-offset-2" href="/produkt/emner-europaeisk-ask">ask</a> og meget andet. Jeg arbejder
         sammen med dygtige folk, der hver især er specialister i deres træsort. Skal du bruge
         faconskårne emner efter tegning eller skabelon, klarer jeg også det.
       </p>
@@ -47,6 +134,20 @@ const description =
   </section>
 
   <AbilityGrid />
+
+  <section class="mx-auto max-w-3xl px-4 py-16 md:px-6">
+    <h2 class="text-3xl font-semibold md:text-4xl">Ofte stillede spørgsmål</h2>
+    <dl class="mt-8 divide-y divide-wood-100 border-t border-wood-100">
+      {
+        faqs.map((f) => (
+          <div class="py-6">
+            <dt class="text-lg font-semibold text-ink">{f.q}</dt>
+            <dd class="mt-2 text-muted">{f.a}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
 
   <ContactSection />
 </Layout>

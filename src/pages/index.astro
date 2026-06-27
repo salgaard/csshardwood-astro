@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import ProductGrid from '../components/ProductGrid.astro';
 import SkillGrid from '../components/SkillGrid.astro';
@@ -6,10 +7,32 @@ import ContactSection from '../components/ContactSection.astro';
 
 const title = 'Hårdttræ til møbelindustrien | CSS Hardwood';
 const description =
-  'CSS Hardwood er underleverandør af hårdttræ og løvtræ til den danske møbelindustri. Jeg leverer møbeltræ i eg, bøg, ask og sipo mahogni: emner, planker, blokvarer, svejfede emner og færdige komponenter, leveret direkte til din produktion.';
+  'CSS Hardwood er underleverandør af hårdttræ og løvtræ til den danske møbelindustri. Jeg leverer møbeltræ i eg, amerikansk valnød, bøg, ask og sipo mahogni: emner, planker, blokvarer, svejfede emner og færdige komponenter, leveret direkte til din produktion.';
+
+// Attach a catalog of every product to the business entity (merged by @id) so the
+// homepage connects to all product entities — a strong catalog/entity signal.
+const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const catalog = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': 'https://csshardwood.dk/#business',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Hårdttræ til møbelindustrien',
+    itemListElement: products.map((p) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Product',
+        '@id': `https://csshardwood.dk/produkt/${p.id}/#product`,
+        name: p.data.title,
+        url: `https://csshardwood.dk/produkt/${p.id}/`,
+      },
+    })),
+  },
+};
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} jsonLd={catalog}>
   <!-- Hero -->
   <section class="relative overflow-hidden">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:px-6 md:py-24">
