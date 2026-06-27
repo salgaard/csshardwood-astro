@@ -22,5 +22,8 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
+# stray crash dumps (e.g. grep.exe.stackdump)
+*.stackdump
+
 # jetbrains setting folder
 .idea/

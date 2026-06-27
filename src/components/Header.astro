@@ -28,10 +28,12 @@ const isActive = (href: string) => path === href || path === `${href}/`;
         >Hjem</a
       >
 
-      <div class="group relative">
+      <div class="group relative" data-products-menu>
         <button
           class="flex items-center gap-1 text-sm font-medium hover:text-forest-600"
           aria-haspopup="true"
+          aria-expanded="false"
+          data-products-trigger
         >
           Produkter
           <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -106,3 +108,19 @@ const isActive = (href: string) => path === href || path === `${href}/`;
     </details>
   </div>
 </header>
+
+<script>
+  // The desktop "Produkter" menu opens via CSS (hover / focus-within). Reflect that open
+  // state in aria-expanded so assistive tech announces it correctly.
+  const group = document.querySelector<HTMLElement>('[data-products-menu]');
+  const trigger = group?.querySelector<HTMLButtonElement>('[data-products-trigger]');
+  if (group && trigger) {
+    const setOpen = (open: boolean) => trigger.setAttribute('aria-expanded', String(open));
+    group.addEventListener('mouseenter', () => setOpen(true));
+    group.addEventListener('mouseleave', () => setOpen(false));
+    group.addEventListener('focusin', () => setOpen(true));
+    group.addEventListener('focusout', (e) => {
+      if (!group.contains(e.relatedTarget as Node)) setOpen(false);
+    });
+  }
+</script>
