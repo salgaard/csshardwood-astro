@@ -17,6 +17,37 @@ Køberen er typisk indkøber eller ejer i en møbelvirksomhed/snedkeri. De søge
 Bemærk: "hårdttræ" og "løvtræ" er nærmest synonymer på dansk — begge søges, så vi bruger
 begge, hvor det er naturligt. "møbeltræ" er et godt bredt term.
 
+> **Delvist modbevist — se "Hvad GSC faktisk viste" nedenfor.** Antagelsen om at køberen
+> søger på "emner i eg" og "blokvarer eg" holdt ikke: de ord gav **nul** visninger på
+> 28 dage. Afsnittet står, fordi rolle- og proces-delen holdt.
+
+## Hvad GSC faktisk viste (28 dage, aflæst 9. august 2026)
+
+~638 visninger, 7 klik, klikprocent 1,1 %. Fire ting værd at huske, før der gættes igen:
+
+1. **Google klarer selv dansk sammensætning og bøjning.** `valnøddetræ planker` gav
+   **70 visninger**, og ordet `valnøddetræ` findes ikke ét sted på sitet. Samme mønster
+   for `valnødde planker` (31) og `valnød træ planker` (23). **Jagt derfor ikke
+   sammensatte varianter** som "egetræ" vs. "eg" — det er spildt arbejde.
+2. **Formordene er skævt fordelt.** `planker` ~330 visninger fordelt på 3 sider.
+   `emner` **0** fordelt på 5 sider. `blokvarer` **0** på 2 sider. `kantskåret/-e` **0**.
+   Ikke én søgning på 28 dage indeholdt "emner" eller "blokvarer". Ordene bliver stående
+   — det er Peters fagsprog og det han sælger — men forvent ikke trafik på dem.
+3. **Eg er fraværende, ikke lavt placeret.** Samlet eg-volumen: `amerikansk eg` (1) og
+   `naturtørret eg` (1). Bøg: 2. Ask: 0. `egetræ`: 0. Det er konkurrence, ikke ordvalg:
+   "egetræ" ejes i DK af gulv-, køkken- og trælastfirmaer. Den kamp tages ikke.
+4. **Størstedelen af trafikken er forkert målgruppe.** ~118 visninger er forbrugere der
+   vil have færdige møbler (`amerikansk valnød bordplade` 66 med nul klik,
+   `ur i amerikansk valnød` 18, `amerikansk valnød plankebord` 13, `skænk valnød`,
+   `skærebræt i amerikansk valnød`). ~50 leder efter Copenhagen Hardwood (`hardwood` 35,
+   `copenhagen hardwood aps`, `cph hardwood`). Kun ~37 visninger er reelt B2B.
+
+**Konklusion:** Vindbar jord er smalle B2B-fagord uden konkurrence — ikke træsorter.
+Beviset er `dampboejet-trae`, som med 17 visninger (`dampbøjning af træ` 10, `bøjet træ`
+5, `bøjning af træ` 1, `bøge stol damp` 1) er den bedst fungerende ikke-valnød-side.
+`komponenter` og `svejfede-emner` er den samme slags jord. Mål fremover på **andelen af
+B2B-søgninger og klikprocenten**, ikke på det samlede visningstal — det må gerne falde.
+
 ## Søgeordskort pr. side
 
 | Side | Primært søgeord | Sekundære søgeord | Status / note |
@@ -28,10 +59,14 @@ begge, hvor det er naturligt. "møbeltræ" er et godt bredt term.
 | `/produkt/emner-europaeisk-boeg` | emner i europæisk bøg | bøgeemner, ovntørret bøg, FSC bøg | mangler billeder (fixes senere) |
 | `/produkt/blokvarer-eg` | blokvarer i eg | egeblokvarer, bomkant, planker eg | body uddyber bomkant + tykkelser |
 | `/produkt/sipo-mahogni-blokvarer` | sipo mahogni blokvarer | sipo mahogni, mahogni planker, FSC mahogni | body uddyber farve + FSC |
-| `/produkt/komponenter` | komponenter til møbler | trækomponenter, emner efter tegning, møbeldele | body uddyber træsorter + proces |
-| `/produkt/dampboejet-trae` | dampbøjet træ | dampbøjede emner, bøjet træ stole, ryglæn | body uddyber proces + bøg/ask |
-| `/produkt/boegesveller` | bøgesveller | jernbanesveller, togskinner sveller | smal niche, kort body |
+| `/produkt/komponenter` | trækomponenter | møbelkomponenter, færdige komponenter, emner efter tegning | **rettet aug. 2026:** stod som `træ-komponenter` med bindestreg 17 steder; ordet i ét ord fandtes ikke på sitet, mens søgningen er `trækomponenter producent` |
+| `/produkt/dampboejet-trae` | dampbøjet træ | dampbøjning af træ, bøjet træ stole, ryglæn | **sitets bedste ikke-valnød-side** — 17 visninger. Modellen for hvad der virker: smalt proces-fagord uden konkurrence |
+| `/produkt/boegesveller` | bøgesveller | jernbanesveller, togskinner sveller | `jernbanesveller` tilføjet i body aug. 2026 (stod før kun i `AbilityGrid.astro` + JSON-LD) |
 | `/produkt/svejfede-emner` | svejfede emner | faconskårne emner, emner efter tegning/skabelon | body uddyber eg/valnød/bøg |
+| `/produkt/planker-amerikansk-valnoed` | planker i amerikansk valnød | valnød planker, valnøddetræ planker, massiv valnød | **sitets stærkeste side** — bærer alene ~330 visninger på `planker`-søgninger |
+| `/produkt/emner-amerikansk-valnoed` | emner i amerikansk valnød | amerikansk valnød træ, massiv valnød | `amerikansk valnød` 20 visn.; `emner` giver intet |
+| `/produkt/kantskaarede-planker-amerikansk-valnoed` | kantskårede planker i amerikansk valnød | kantskåret valnød, FAS, 1COMMON, Rustic | `kantskåret` (ental) tilføjet aug. 2026 |
+| `/produkt/kantskaarede-planker-amerikansk-eg` | kantskårede planker i amerikansk eg | amerikansk eg, kantskåret eg, FAS, 1COMMON | eneste eg-side med målbar visning (`amerikansk eg`, 1) |
 
 ### Ord vi bevidst dækker bredt
 emner, planker, blokvarer, komponenter, kantskårede planker, limtræsplader, kævle,
